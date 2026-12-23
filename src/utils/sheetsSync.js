@@ -122,11 +122,13 @@ function saveLocalAuditCopy(payload, syncStatus) {
 
 /**
  * שולח אוטומטית את תוצאות האבחון ונתוני המחקר לגיליון Google Sheets דרך Web App (Apps Script).
- * משתמש ב-Content-Type של text/plain כדי להימנע מ-CORS preflight מול Google Apps Script.
+ * משתמש ב-method: 'POST', mode: 'no-cors' ו-Content-Type: 'text/plain' כדי למנוע חסימת CORS מול Google.
  */
 export async function syncDiagnosisToGoogleSheet(params) {
   const payload = buildSheetPayload(params);
-  const webhookUrl = (GOOGLE_SHEETS_WEBHOOK_URL || '').trim();
+  const webhookUrl = String(GOOGLE_SHEETS_WEBHOOK_URL || '')
+    .trim()
+    .replace(/^['"]|['"]$/g, '');
 
   if (typeof window !== 'undefined') {
     window.__WHAT_BITES_YOU_LAST_SYNC__ = payload;
@@ -134,6 +136,16 @@ export async function syncDiagnosisToGoogleSheet(params) {
 
   if (!webhookUrl) {
     saveLocalAuditCopy(payload, 'not_configured');
+    if (typeof window !== 'undefined') {
+      window.__WHAT_BITES_YOU_SYNC_STATUS__ = {
+        configured: false,
+        status: 'not_configured',
+        eventType: payload.eventType,
+      };
+    }
+    console.warn(
+      '[WhatBitesYou][SheetsSync] VITE_GOOGLE_SHEETS_WEBHOOK_URL is empty at build time; skipped remote POST.'
+    );
     return { status: 'not_configured', payload };
   }
 
@@ -142,16 +154,34 @@ export async function syncDiagnosisToGoogleSheet(params) {
       method: 'POST',
       mode: 'no-cors',
       headers: {
-        'Content-Type': 'text/plain;charset=utf-8',
+        'Content-Type': 'text/plain',
       },
       body: JSON.stringify(payload),
-      keepalive: true,
     });
 
     saveLocalAuditCopy(payload, 'sent');
+    if (typeof window !== 'undefined') {
+      window.__WHAT_BITES_YOU_SYNC_STATUS__ = {
+        configured: true,
+        status: 'sent',
+        eventType: payload.eventType,
+      };
+    }
+    console.info(
+      `[WhatBitesYou][SheetsSync] Sent (${payload.eventType}) for diagnosis ${payload.diagnosisId}`
+    );
     return { status: 'sent', payload };
   } catch (error) {
     saveLocalAuditCopy(payload, 'failed');
+    if (typeof window !== 'undefined') {
+      window.__WHAT_BITES_YOU_SYNC_STATUS__ = {
+        configured: true,
+        status: 'failed',
+        eventType: payload.eventType,
+        error: String(error),
+      };
+    }
+    console.error('[WhatBitesYou][SheetsSync] Failed to send:', error);
     return { status: 'failed', payload, error };
   }
 }
