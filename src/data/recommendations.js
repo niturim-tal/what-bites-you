@@ -204,7 +204,7 @@ export const UNIVERSAL_SOLUTIONS = {
     badge: 'זיהוי מיקרוסקופי מדויק',
     description:
       'מכיוון שחלק מהמזיקים העוקצים זעירים במיוחד (כגון קרציונים, זבובי חול, נמלת האש ונימפות של פשפש המיטה), מיקרוסקופ דיגיטלי Dino-Lite מאפשר לצלם ולהגדיל ממצאים בבית לצורך זיהוי עצמי או שליחה לבדיקת מומחה.',
-    url: 'https://shop.cuticula.co.il/product/%d7%9e%d7%99%d7%a7%d7%a8%d7%95%d7%a1%d7%a7%d7%95%d7%a4-%d7%93%d7%99%d7%a0%d7%95%d7%9c%d7%99%d7%99%d7%98/',
+    url: 'https://shop.cuticula.co.il/product/מיקרוסקופ-דינולייט/',
     ctaLabel: 'לצפייה במיקרוסקופ Dino-Lite',
   },
   expertService: {
