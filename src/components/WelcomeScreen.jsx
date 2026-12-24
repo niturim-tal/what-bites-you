@@ -3,6 +3,7 @@ import {
   Bug,
   CheckCircle2,
   ClipboardList,
+  ExternalLink,
   ShieldAlert,
   Sparkles,
   ArrowLeft,
@@ -24,9 +25,20 @@ export default function WelcomeScreen({ onStart }) {
         />
 
         <div className="relative z-10 space-y-5">
-          <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-xs sm:text-sm font-medium backdrop-blur-sm border border-white/15">
-            <Sparkles className="h-4 w-4 text-brand-200" />
-            <span>כלי אבחון ראשוני חכם ומהיר</span>
+          {/* לוגו קוטיקולה + תגית משנה */}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="inline-flex items-center rounded-2xl bg-white px-3.5 py-2 shadow-md shadow-black/10">
+              <img
+                src="/cuticula-logo.jpg"
+                alt="קוטיקולה — מגזין ההדברה הישראלי"
+                className="max-h-[60px] sm:max-h-[72px] w-auto object-contain"
+              />
+            </div>
+
+            <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-xs sm:text-sm font-medium backdrop-blur-sm border border-white/15">
+              <Sparkles className="h-4 w-4 text-brand-200" />
+              <span>כלי אבחון ראשוני חכם ומהיר</span>
+            </div>
           </div>
 
           <div className="space-y-3">
@@ -43,7 +55,7 @@ export default function WelcomeScreen({ onStart }) {
             </p>
           </div>
 
-          <div className="pt-2">
+          <div className="pt-2 space-y-3">
             <button
               type="button"
               onClick={onStart}
@@ -52,6 +64,18 @@ export default function WelcomeScreen({ onStart }) {
               <span>התחל באבחון</span>
               <ArrowLeft className="h-5 w-5 transition-transform group-hover:-translate-x-1" />
             </button>
+
+            <div>
+              <a
+                href="https://www.cuticula.co.il/מה-עוקץ-אותך/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-100/95 underline decoration-brand-200/60 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+              >
+                <span>איך נבנה השאלון ומה עומד מאחוריו?</span>
+                <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-85" />
+              </a>
+            </div>
           </div>
         </div>
       </section>
